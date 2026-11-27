@@ -123,8 +123,101 @@
                 <h3>Gestión de Incapacidades Médicas</h3>
                 <button type="button" class="btn btn-primario" id="btn-nueva-incapacidad">+ Registrar Incapacidad</button>
             </div>
-            <div id="contenedor-incapacidades" class="tarjeta">
-                <p class="texto-secundario">Módulo listo para conectar con ms-incapacidades.</p>
+
+            <!-- Formulario para Registrar / Editar Incapacidad -->
+            <div id="contenedor-form-incapacidad" class="form-card oculto">
+                <h3 id="titulo-form-incapacidad">Registrar Nueva Incapacidad</h3>
+                <form id="form-incapacidad">
+                    <input type="hidden" id="inc-id">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="inc-empleado">Empleado *</label>
+                            <select id="inc-empleado" required>
+                                <option value="">Seleccione un empleado...</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="inc-tipo">Tipo de Incapacidad *</label>
+                            <select id="inc-tipo" required>
+                                <option value="enfermedad_general">Enfermedad General</option>
+                                <option value="accidente_laboral">Accidente Laboral</option>
+                                <option value="licencia_medica">Licencia Médica</option>
+                                <option value="incapacidad_temporal">Incapacidad Temporal</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="inc-fecha-inicio">Fecha Inicio *</label>
+                            <input type="date" id="inc-fecha-inicio" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="inc-fecha-fin">Fecha Fin *</label>
+                            <input type="date" id="inc-fecha-fin" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="inc-entidad">Entidad Médica (EPS / ARL) *</label>
+                            <input type="text" id="inc-entidad" required placeholder="Ej: EPS Sura / Clínica Central">
+                        </div>
+                        <div class="form-group">
+                            <label for="inc-diagnostico">Diagnóstico General *</label>
+                            <input type="text" id="inc-diagnostico" required placeholder="Ej: Infección respiratoria">
+                        </div>
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label for="inc-observaciones">Observaciones</label>
+                            <textarea id="inc-observaciones" rows="2" placeholder="Detalles médicos o recomendaciones adicionales..."></textarea>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" id="btn-guardar-incapacidad" class="btn btn-primario">Guardar Incapacidad</button>
+                        <button type="button" id="btn-cancelar-incapacidad" class="btn-secondary">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Barra de búsqueda y filtros -->
+            <div class="toolbar">
+                <input type="text" id="filtro-buscar-incapacidad" placeholder="Buscar por diagnóstico, entidad médica u observaciones...">
+                <select id="filtro-empleado-incapacidad">
+                    <option value="">Todos los empleados</option>
+                </select>
+                <select id="filtro-tipo-incapacidad">
+                    <option value="">Todos los tipos</option>
+                    <option value="enfermedad_general">Enfermedad General</option>
+                    <option value="accidente_laboral">Accidente Laboral</option>
+                    <option value="licencia_medica">Licencia Médica</option>
+                    <option value="incapacidad_temporal">Incapacidad Temporal</option>
+                </select>
+                <select id="filtro-estado-incapacidad">
+                    <option value="">Todos los estados</option>
+                    <option value="registrada">Registrada</option>
+                    <option value="en_revision">En Revisión</option>
+                    <option value="aprobada">Aprobada</option>
+                    <option value="rechazada">Rechazada</option>
+                    <option value="finalizada">Finalizada</option>
+                </select>
+                <button type="button" id="btn-filtrar-incapacidades" class="btn btn-primario">Filtrar</button>
+            </div>
+
+            <!-- Tabla de Incapacidades -->
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Empleado</th>
+                            <th>Tipo</th>
+                            <th>Fechas</th>
+                            <th>Días</th>
+                            <th>Diagnóstico / Entidad</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-incapacidades-body">
+                        <tr>
+                            <td colspan="8" style="text-align:center;">Cargando incapacidades...</td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
         </section>
 
@@ -143,5 +236,6 @@
     <script src="../js/ui.js"></script>
     <script src="../js/auth.js"></script>
     <script src="../js/empleados.js"></script>
+    <script src="../js/incapacidades.js"></script>
 </body>
 </html>
