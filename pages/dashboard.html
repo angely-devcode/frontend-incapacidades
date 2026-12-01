@@ -221,13 +221,90 @@
             </div>
         </section>
 
-        <!-- MÓDULO 3: SEGUIMIENTO -->
+<!-- MÓDULO 3: SEGUIMIENTO -->
         <section id="modulo-seguimiento" class="modulo-vista oculto">
             <div class="modulo-cabecera">
                 <h3>Seguimiento y Trazabilidad</h3>
+                <button type="button" class="btn btn-primario" id="btn-nuevo-seguimiento">+ Registrar Seguimiento</button>
             </div>
-            <div id="contenedor-seguimiento" class="tarjeta">
-                <p class="texto-secundario">Módulo listo para conectar con ms-seguimiento.</p>
+
+            <!-- Formulario para Registrar Seguimiento -->
+            <div id="contenedor-form-seguimiento" class="form-card oculto">
+                <h3>Registrar Novedad de Seguimiento</h3>
+                <form id="form-seguimiento">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="seg-incapacidad">Incapacidad Médica *</label>
+                            <select id="seg-incapacidad" required>
+                                <option value="">Seleccione una incapacidad...</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="seg-estado">Nuevo Estado *</label>
+                            <select id="seg-estado" required>
+                                <option value="registrada">Registrada</option>
+                                <option value="en_revision">En Revisión</option>
+                                <option value="aprobada">Aprobada</option>
+                                <option value="rechazada">Rechazada</option>
+                                <option value="finalizada">Finalizada</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="seg-fecha">Fecha de Seguimiento *</label>
+                            <input type="date" id="seg-fecha" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="seg-responsable">Usuario Responsable *</label>
+                            <input type="text" id="seg-responsable" required readonly>
+                        </div>
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label for="seg-comentario">Comentario / Observación de Trazabilidad *</label>
+                            <textarea id="seg-comentario" rows="2" required placeholder="Describa la revisión médica, aprobación o novedad..."></textarea>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" id="btn-guardar-seguimiento" class="btn btn-primario">Guardar Seguimiento</button>
+                        <button type="button" id="btn-cancelar-seguimiento" class="btn-secondary">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Barra de búsqueda y filtros -->
+            <div class="toolbar">
+                <input type="text" id="filtro-buscar-seguimiento" placeholder="Buscar por comentario o responsable...">
+                <select id="filtro-incapacidad-seguimiento">
+                    <option value="">Todas las incapacidades</option>
+                </select>
+                <select id="filtro-estado-seguimiento">
+                    <option value="">Todos los estados</option>
+                    <option value="registrada">Registrada</option>
+                    <option value="en_revision">En Revisión</option>
+                    <option value="aprobada">Aprobada</option>
+                    <option value="rechazada">Rechazada</option>
+                    <option value="finalizada">Finalizada</option>
+                </select>
+                <button type="button" id="btn-filtrar-seguimientos" class="btn btn-primario">Filtrar</button>
+            </div>
+
+            <!-- Tabla de Historial de Seguimientos -->
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Incapacidad / Empleado</th>
+                            <th>Fecha</th>
+                            <th>Estado Registrado</th>
+                            <th>Comentario</th>
+                            <th>Responsable</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-seguimientos-body">
+                        <tr>
+                            <td colspan="6" style="text-align:center;">Cargando historial de seguimiento...</td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
         </section>
     </main>
@@ -237,5 +314,6 @@
     <script src="../js/auth.js"></script>
     <script src="../js/empleados.js"></script>
     <script src="../js/incapacidades.js"></script>
+    <script src="../js/seguimiento.js"></script>
 </body>
 </html>
