@@ -23,7 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function obtenerUsuarioActual() {
         try {
-            const raw = localStorage.getItem('usuario_activo');
+            const raw = localStorage.getItem('auth_user');
             if (raw) {
                 const user = JSON.parse(raw);
                 return user.usuario || user.nombre || 'admin';

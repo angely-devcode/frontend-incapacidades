@@ -1,46 +1,87 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Iniciar Sesión</title>
+    <title>Iniciar Sesión | Corporate Solutions</title>
     <link rel="stylesheet" href="css/styles.css">
 </head>
-
 <body class="login-page">
-    <main class="login-container">
-        <div class="login-card">
-            <div class="login-header">
-                <h1>Corporate Solutions</h1>
-                <p>Sistema de Gestión de Incapacidades Médicas</p>
-            </div>
-
-            <div id="alerta-global" class="alerta oculto"></div>
-
-            <form id="form-login" novalidate>
-                <div class="form-grupo">
-                    <label for="identificador">Usuario o correo electrónico</label>
-                    <input type="text" id="identificador" name="identificador"
-                        placeholder="Ej: admin o admin@empresa.com" required>
+    <main class="login-split-wrapper">
+        <div class="login-split-card">
+            <!-- PANEL IZQUIERDO: Imagen o Diseño de la Empresa -->
+            <section class="login-brand-panel">
+                <img src="img/Corporate-Solution.jpg" alt="Corporate Solutions" class="login-brand-img" onerror="this.style.display='none'">
+                <div class="login-brand-overlay">
+                    <span class="brand-badge">Portal Corporativo</span>
+                    <h1>Corporate Solutions</h1>
+                    <p>Sistema Integral de Gestión y Trazabilidad de Incapacidades Médicas.</p>
                 </div>
+            </section>
 
-                <div class="form-grupo">
-                    <label for="contrasena">Contraseña</label>
-                    <input type="password" id="contrasena" name="contrasena" placeholder="Ingrese su contraseña"
-                        required>
+            <!-- PANEL DERECHO: Formulario de Autenticación -->
+            <section class="login-form-panel">
+                <div class="login-form-box">
+                    <div class="login-header">
+                        <h2>Iniciar sesión</h2>
+                        <p>Ingresa tus credenciales institucionales para continuar</p>
+                    </div>
+
+                    <div id="alerta-global" class="alerta oculto"></div>
+
+                    <form id="form-login" class="login-form">
+                        <div class="input-group">
+                            <label for="identificador">Usuario o correo electrónico</label>
+                            <div class="input-icon-wrapper">
+                                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="12" cy="7" r="4"></circle>
+                                </svg>
+                                <input type="text" id="identificador" name="identificador" required placeholder="Ej: admin o admin@empresa.com" autocomplete="username">
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="contrasena">Contraseña</label>
+                            <div class="input-icon-wrapper">
+                                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                </svg>
+                                <input type="password" id="contrasena" name="contrasena" required placeholder="••••••••" autocomplete="current-password">
+                                <button type="button" id="toggle-password" class="btn-eye" aria-label="Mostrar u ocultar contraseña">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <button type="submit" id="btn-login" class="btn-login-submit">
+                            Iniciar Sesión
+                        </button>
+                    </form>
+
+                    <div class="login-footer-note">
+                        <span>Acceso exclusivo para personal autorizado de Gestión Humana y Administración.</span>
+                    </div>
                 </div>
-
-                <button type="submit" class="btn btn-primario btn-bloque" id="btn-login">
-                    Iniciar Sesión
-                </button>
-            </form>
+            </section>
         </div>
     </main>
 
     <script src="js/config.js"></script>
     <script src="js/ui.js"></script>
     <script src="js/auth.js"></script>
+    <script>
+        const btnEye = document.getElementById('toggle-password');
+        const inputPass = document.getElementById('contrasena');
+        if (btnEye && inputPass) {
+            btnEye.addEventListener('click', () => {
+                inputPass.type = inputPass.type === 'password' ? 'text' : 'password';
+            });
+        }
+    </script>
 </body>
-
 </html>
