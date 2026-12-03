@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
         inputArea.value = emp.area;
         inputFechaIngreso.value = emp.fecha_ingreso;
 
-        tituloForm.textContent = `Editar Empleado #${emp.id}`;
+        tituloForm.textContent = `Editar Empleado`;
         btnGuardar.textContent = 'Actualizar Cambios';
         contenedorForm.classList.remove('oculto');
         contenedorForm.scrollIntoView({ behavior: 'smooth' });
@@ -86,22 +86,39 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         tablaBody.innerHTML = empleados.map(emp => {
-            const badgeClase = emp.estado === 'activo' ? 'badge-activo' : 'badge-inactivo';
-            const textoBotonEstado = emp.estado === 'activo' ? 'Inactivar' : 'Activar';
+            const esActivo = emp.estado === 'activo';
+            const claseBadge = esActivo ? 'badge-activo' : 'badge-inactivo';
+            const textoEstado = esActivo ? 'Activo' : 'Inactivo';
+            const textoBotonEstado = esActivo ? 'Inactivar' : 'Activar';
 
             return `
                 <tr>
-                    <td>${emp.id}</td>
+                    <td class="col-id">${emp.id}</td>
                     <td><strong>${emp.documento}</strong></td>
-                    <td>${emp.nombres} ${emp.apellidos}</td>
-                    <td>${emp.correo}</td>
-                    <td>${emp.telefono}</td>
-                    <td>${emp.cargo}<br><small style="color:#64748b;">${emp.area}</small></td>
-                    <td>${emp.fecha_ingreso}</td>
-                    <td><span class="badge ${badgeClase}">${emp.estado}</span></td>
-                    <td style="white-space:nowrap;">
-                        <button type="button" class="btn-sm btn-edit" data-accion="editar" data-id="${emp.id}">Editar</button>
-                        <button type="button" class="btn-sm btn-toggle" data-accion="estado" data-id="${emp.id}">${textoBotonEstado}</button>
+                    <td class="cell-empleado-nombre">${emp.nombres} ${emp.apellidos}</td>
+                    <td>
+                        <div class="cell-cargo-area">
+                            <span class="cell-cargo">${emp.cargo}</span>
+                            <span class="cell-area">${emp.area}</span>
+                        </div>
+                    </td>
+                    <td class="cell-correo">${emp.correo}</td>
+                    <td>${emp.telefono || '—'}</td>
+                    <td>${emp.fecha_ingreso || '—'}</td>
+                    <td><span class="badge ${claseBadge}">${textoEstado}</span></td>
+                    <td class="col-acciones">
+                        <div class="acciones-grupo">
+                            <button type="button" class="btn-sm btn-edit btn-editar-emp" data-accion="editar" data-id="${emp.id}">
+                                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2">
+                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                </svg>
+                                <span>Editar</span>
+                            </button>
+                            <button type="button" class="btn-sm btn-toggle btn-estado-emp" data-accion="estado" data-id="${emp.id}" data-estado="${emp.estado}">
+                                ${textoBotonEstado}
+                            </button>
+                        </div>
                     </td>
                 </tr>
             `;

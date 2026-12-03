@@ -52,8 +52,12 @@ document.addEventListener('DOMContentLoaded', () => {
             const opcionesFiltro = ['<option value="">Todos los empleados</option>'];
 
             empleados.forEach(emp => {
-                const nombreCompleto = `${emp.nombres} ${emp.apellidos} (${emp.documento})`;
-                mapaEmpleados[emp.id] = nombreCompleto;
+                const nombreSolo = `${emp.nombres} ${emp.apellidos}`
+                const nombreCompleto = `${nombreSolo} (${emp.documento})`;
+                mapaEmpleados[emp.id] = {
+                    nombre: nombreSolo,
+                    documento: emp.documento
+                };
 
                 if (emp.estado === 'activo') {
                     opcionesForm.push(`<option value="${emp.id}">${nombreCompleto}</option>`);
@@ -87,7 +91,7 @@ document.addEventListener('DOMContentLoaded', () => {
         inputDiagnostico.value = inc.diagnostico_general;
         inputObservaciones.value = inc.observaciones || '';
 
-        tituloForm.textContent = `Editar Incapacidad #${inc.id}`;
+        tituloForm.textContent = `Editar Incapacidad`;
         btnGuardar.textContent = 'Actualizar Incapacidad';
         contenedorForm.classList.remove('oculto');
         contenedorForm.scrollIntoView({ behavior: 'smooth' });
@@ -121,16 +125,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function renderizarTabla(incapacidades) {
         if (!incapacidades.length) {
-            tablaBody.innerHTML = '<tr><td colspan="8" style="text-align:center;">No se encontraron incapacidades registradas.</td></tr>';
+            tablaBody.innerHTML = '<tr><td colspan="8" class="table-empty-state">No se encontraron incapacidades registradas.</td></tr>';
             return;
         }
 
         tablaBody.innerHTML = incapacidades.map(inc => {
-            const nombreEmpleado = mapaEmpleados[inc.empleado_id] || `Empleado #${inc.empleado_id}`;
+            const infoEmpleado = mapaEmpleados[inc.empleado_id] || {
+                nombre: `Empleado #${inc.empleado_id}`,
+                documento: ''
+            };
             const tipoTexto = ETIQUETAS_TIPO[inc.tipo] || inc.tipo;
-            const badgeClase = (inc.estado === 'aprobada' || inc.estado === 'finalizada')
-                ? 'badge-activo'
-                : (inc.estado === 'rechazada' ? 'badge-inactivo' : '');
 
             const opcionesEstado = ESTADOS_FLUJO.map(est =>
                 `<option value="${est.valor}" ${inc.estado === est.valor ? 'selected' : ''}>${est.texto}</option>`
@@ -138,20 +142,37 @@ document.addEventListener('DOMContentLoaded', () => {
 
             return `
                 <tr>
-                    <td>${inc.id}</td>
-                    <td><strong>${nombreEmpleado}</strong></td>
-                    <td>${tipoTexto}</td>
-                    <td>${inc.fecha_inicio}<br><small style="color:#64748b;">al ${inc.fecha_fin}</small></td>
-                    <td><strong>${inc.dias_incapacidad} d</strong></td>
-                    <td>${inc.diagnostico_general}<br><small style="color:#64748b;">${inc.entidad_medica}</small></td>
+                    <td class="col-id">${inc.id}</td>
                     <td>
-                        <select class="select-estado-inc" data-id="${inc.id}" style="padding:0.3rem; border-radius:5px; border:1px solid #cbd5e1;">
+                        <div class="cell-cargo-area">
+                            <span class="cell-empleado-nombre">${infoEmpleado.nombre}</span>
+                            ${infoEmpleado.documento ? `<span class="cell-area">${infoEmpleado.documento}</span>` : ''}
+                        </div>
+                    </td>
+                    <td>${tipoTexto}</td>
+                    <td>${inc.fecha_inicio}<br><span class="cell-area">al ${inc.fecha_fin}</span></td>
+                    <td>${inc.dias_incapacidad} d</td>
+                    <td>
+                        <div class="cell-cargo-area">
+                            <span>${inc.diagnostico_general}</span>
+                            <span class="cell-area">${inc.entidad_medica}</span>
+                        </div>
+                    </td>
+                    <td>
+                        <select class="select-estado-inc" data-id="${inc.id}" style="padding:0.32rem 0.5rem; border-radius:8px; border:1px solid #dcd8f0; font-size:0.8rem; color:#192D5A;">
                             ${opcionesEstado}
                         </select>
-                        <div style="margin-top:4px;"><span class="badge ${badgeClase}">${inc.estado.replace('_', ' ')}</span></div>
                     </td>
-                    <td style="white-space:nowrap;">
-                        <button type="button" class="btn-sm btn-edit" data-accion="editar" data-id="${inc.id}">Editar</button>
+                    <td class="col-acciones">
+                        <div class="acciones-grupo">
+                            <button type="button" class="btn-sm btn-edit" data-accion="editar" data-id="${inc.id}">
+                                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2">
+                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                </svg>
+                                <span>Editar</span>
+                            </button>
+                        </div>
                     </td>
                 </tr>
             `;

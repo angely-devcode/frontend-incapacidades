@@ -3,311 +3,432 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Panel de Gestión</title>
-    <link rel="stylesheet" href="../css/styles.css">
+    <title>Panel de Control | Corporate Solutions</title>
+    <link rel="stylesheet" href="../css/styles.css?v=8">
 </head>
-<body>
-    <header class="navbar">
-        <div class="navbar-marca">
-            <h2>Corporate Solutions</h2>
-            <span>Gestión de Incapacidades</span>
+<body class="dashboard-body">
+    <div class="dashboard-layout">
+        <!-- PANEL DE CONTROL LATERAL IZQUIERDO (SIDEBAR) -->
+        <aside class="sidebar">
+            <!-- Marca y Logo de la Empresa -->
+            <div class="sidebar-brand">
+                <div class="sidebar-logo-box">
+                    <img src="../img/Logo_CS_imagen.png" alt="Logo Corporate Solutions" class="sidebar-logo-img"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="sidebar-logo-fallback" style="display: none;">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                            <path d="M2 17l10 5 10-5"></path>
+                            <path d="M2 12l10 5 10-5"></path>
+                        </svg>
+                    </div>
+                </div>
+                <div class="sidebar-brand-text">
+                    <span class="brand-title">Corporate Solutions</span>
+                    <span class="brand-subtitle">Gestión de Incapacidades</span>
+                </div>
+            </div>
+
+            <!-- Navegación Principal -->
+            <div class="sidebar-section-label">MÓDULOS PRINCIPALES</div>
+            <nav class="sidebar-nav" aria-label="Navegación principal">
+                <button type="button" class="nav-btn activo"
+                        data-modulo="empleados"
+                        data-breadcrumb="Empleados"
+                        data-titulo="Directorio de Empleados"
+                        data-descripcion="Consulta y administra la información del personal registrado">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                    <span>Empleados</span>
+                </button>
+
+                <button type="button" class="nav-btn"
+                        data-modulo="incapacidades"
+                        data-breadcrumb="Incapacidades"
+                        data-titulo="Gestión de Incapacidades"
+                        data-descripcion="Registra, consulta y gestiona las incapacidades médicas del personal">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="12" y1="18" x2="12" y2="12"></line>
+                        <line x1="9" y1="15" x2="15" y2="15"></line>
+                    </svg>
+                    <span>Incapacidades</span>
+                </button>
+
+                <button type="button" class="nav-btn"
+                        data-modulo="seguimiento"
+                        data-breadcrumb="Seguimiento"
+                        data-titulo="Seguimiento y Trazabilidad"
+                        data-descripcion="Supervisa el historial de estados y novedades administrativas">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                    </svg>
+                    <span>Seguimiento</span>
+                </button>
+            </nav>
+
+            <!-- Pie del Sidebar: Usuario activo y Cerrar Sesión -->
+            <div class="sidebar-footer">
+                <div class="sidebar-user-card">
+                    <div class="user-avatar-badge">
+                        <img src="../img/admin.png" alt="Perfil Administrador" class="user-avatar-img"
+                             onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 fill=%22%236046C7%22/><circle cx=%2232%22 cy=%2224%22 r=%2212%22 fill=%22%23FFFFFF%22/><path d=%22M12 58c0-11 9-18 20-18s20 7 20 18%22 fill=%22%23FFFFFF%22/></svg>';">
+                    </div>
+                    <div class="sidebar-user-info">
+                        <span id="nombre-usuario-activo" class="sidebar-user-name">Cargando sesión...</span>
+                        <span class="sidebar-user-status">
+                            <span class="user-avatar-dot"></span> Sesión activa
+                        </span>
+                    </div>
+                </div>
+                <button type="button" id="btn-logout" class="btn-sidebar-logout">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    <span>Cerrar sesión</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- CONTENIDO PRINCIPAL DERECHO -->
+        <div class="dashboard-main-wrapper">
+            <header class="dashboard-topbar">
+                <div class="topbar-info">
+                    <h1 id="titulo-modulo-actual" class="topbar-title">Directorio de Empleados</h1>
+                    <p id="descripcion-modulo-actual" class="topbar-subtitle">Consulta y administra la información del personal registrado</p>
+                </div>
+
+                <!-- Botón de acción principal unificado según el módulo activo -->
+                <div class="topbar-actions">
+                    <button type="button" class="btn btn-primario" id="btn-nuevo-empleado">
+                        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        <span>Nuevo Empleado</span>
+                    </button>
+
+                    <button type="button" class="btn btn-primario oculto" id="btn-nueva-incapacidad">
+                        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        <span>Registrar Incapacidad</span>
+                    </button>
+
+                    <button type="button" class="btn btn-primario oculto" id="btn-nuevo-seguimiento">
+                        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        <span>Registrar Seguimiento</span>
+                    </button>
+                </div>
+            </header>
+
+            <main class="dashboard-content">
+                <div id="alerta-global" class="alerta oculto"></div>
+
+                <!-- MÓDULO 1: EMPLEADOS -->
+                <section id="modulo-empleados" class="modulo-vista">
+                    <div id="contenedor-form-empleado" class="form-card oculto">
+                        <h3 id="titulo-form-empleado">Registrar Nuevo Empleado</h3>
+                        <form id="form-empleado">
+                            <input type="hidden" id="emp-id">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="emp-documento">Documento *</label>
+                                    <input type="text" id="emp-documento" required placeholder="Ej: 1001234567">
+                                </div>
+                                <div class="form-group">
+                                    <label for="emp-nombres">Nombres *</label>
+                                    <input type="text" id="emp-nombres" required placeholder="Ej: Laura Camila">
+                                </div>
+                                <div class="form-group">
+                                    <label for="emp-apellidos">Apellidos *</label>
+                                    <input type="text" id="emp-apellidos" required placeholder="Ej: Gómez Pérez">
+                                </div>
+                                <div class="form-group">
+                                    <label for="emp-cargo">Cargo *</label>
+                                    <input type="text" id="emp-cargo" required placeholder="Ej: Analista Contable">
+                                </div>
+                                <div class="form-group">
+                                    <label for="emp-area">Área *</label>
+                                    <input type="text" id="emp-area" required placeholder="Ej: Finanzas">
+                                </div>
+                                <div class="form-group">
+                                    <label for="emp-correo">Correo Institucional *</label>
+                                    <input type="email" id="emp-correo" required placeholder="laura.gomez@empresa.com">
+                                </div>
+                                <div class="form-group">
+                                    <label for="emp-telefono">Teléfono</label>
+                                    <input type="text" id="emp-telefono" placeholder="3001234567">
+                                </div>
+                                <div class="form-group">
+                                    <label for="emp-fecha-ingreso">Fecha de Ingreso *</label>
+                                    <input type="date" id="emp-fecha-ingreso" required>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" id="btn-guardar-empleado" class="btn btn-primario">Guardar Empleado</button>
+                                <button type="button" id="btn-cancelar-empleado" class="btn btn-secondary">Cancelar</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Barra de Búsqueda y Filtros -->
+                    <div class="toolbar">
+                        <div class="search-input-wrapper">
+                            <svg class="search-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                            <input type="text" id="filtro-buscar-empleado" placeholder="Buscar por documento, nombre, cargo o correo...">
+                        </div>
+                        <select id="filtro-estado-empleado" aria-label="Filtrar por estado">
+                            <option value="">Todos los estados</option>
+                            <option value="activo">Activos</option>
+                            <option value="inactivo">Inactivos</option>
+                        </select>
+                        <button type="button" id="btn-buscar-empleados" class="btn btn-primario">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+                            </svg>
+                            <span>Filtrar</span>
+                        </button>
+                    </div>
+
+                    <!-- Tabla de Empleados (9 columnas adaptables al ancho sin scroll horizontal) -->
+                    <div class="table-container">
+                        <table class="data-table table-empleados">
+                            <thead>
+                                <tr>
+                                    <th class="col-id">ID</th>
+                                    <th>Documento</th>
+                                    <th>Empleado</th>
+                                    <th>Cargo / Área</th>
+                                    <th>Correo electrónico</th>
+                                    <th>Teléfono</th>
+                                    <th>Ingreso</th>
+                                    <th>Estado</th>
+                                    <th class="col-acciones">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-empleados-body">
+                                <tr>
+                                    <td colspan="9" class="table-empty-state">Cargando empleados...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- MÓDULO 2: INCAPACIDADES -->
+                <section id="modulo-incapacidades" class="modulo-vista oculto">
+                    <div id="contenedor-form-incapacidad" class="form-card oculto">
+                        <h3 id="titulo-form-incapacidad">Registrar Nueva Incapacidad</h3>
+                        <form id="form-incapacidad">
+                            <input type="hidden" id="inc-id">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="inc-empleado">Empleado *</label>
+                                    <select id="inc-empleado" required>
+                                        <option value="">Seleccione un empleado...</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="inc-tipo">Tipo de Incapacidad *</label>
+                                    <select id="inc-tipo" required>
+                                        <option value="enfermedad_general">Enfermedad General</option>
+                                        <option value="accidente_laboral">Accidente Laboral</option>
+                                        <option value="licencia_medica">Licencia Médica</option>
+                                        <option value="incapacidad_temporal">Incapacidad Temporal</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="inc-fecha-inicio">Fecha Inicio *</label>
+                                    <input type="date" id="inc-fecha-inicio" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="inc-fecha-fin">Fecha Fin *</label>
+                                    <input type="date" id="inc-fecha-fin" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="inc-entidad">Entidad Médica (EPS / ARL) *</label>
+                                    <input type="text" id="inc-entidad" required placeholder="Ej: EPS Sura / Clínica Central">
+                                </div>
+                                <div class="form-group">
+                                    <label for="inc-diagnostico">Diagnóstico General *</label>
+                                    <input type="text" id="inc-diagnostico" required placeholder="Ej: Infección respiratoria">
+                                </div>
+                                <div class="form-group" style="grid-column: 1 / -1;">
+                                    <label for="inc-observaciones">Observaciones</label>
+                                    <textarea id="inc-observaciones" rows="2" placeholder="Detalles médicos o recomendaciones adicionales..."></textarea>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" id="btn-guardar-incapacidad" class="btn btn-primario">Guardar Incapacidad</button>
+                                <button type="button" id="btn-cancelar-incapacidad" class="btn btn-secondary">Cancelar</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="toolbar">
+                        <div class="search-input-wrapper">
+                            <svg class="search-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                            <input type="text" id="filtro-buscar-incapacidad" placeholder="Buscar por diagnóstico, entidad médica u observaciones...">
+                        </div>
+                        <select id="filtro-empleado-incapacidad">
+                            <option value="">Todos los empleados</option>
+                        </select>
+                        <select id="filtro-tipo-incapacidad">
+                            <option value="">Todos los tipos</option>
+                            <option value="enfermedad_general">Enfermedad General</option>
+                            <option value="accidente_laboral">Accidente Laboral</option>
+                            <option value="licencia_medica">Licencia Médica</option>
+                            <option value="incapacidad_temporal">Incapacidad Temporal</option>
+                        </select>
+                        <select id="filtro-estado-incapacidad">
+                            <option value="">Todos los estados</option>
+                            <option value="registrada">Registrada</option>
+                            <option value="en_revision">En Revisión</option>
+                            <option value="aprobada">Aprobada</option>
+                            <option value="rechazada">Rechazada</option>
+                            <option value="finalizada">Finalizada</option>
+                        </select>
+                        <button type="button" id="btn-filtrar-incapacidades" class="btn btn-primario">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+                            </svg>
+                            <span>Filtrar</span>
+                        </button>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Empleado</th>
+                                    <th>Tipo</th>
+                                    <th>Fechas</th>
+                                    <th>Días</th>
+                                    <th>Diagnóstico / Entidad</th>
+                                    <th>Estado</th>
+                                    <th class="col-acciones">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-incapacidades-body">
+                                <tr>
+                                    <td colspan="8" class="table-empty-state">Cargando incapacidades...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- MÓDULO 3: SEGUIMIENTO -->
+                <section id="modulo-seguimiento" class="modulo-vista oculto">
+                    <div id="contenedor-form-seguimiento" class="form-card oculto">
+                        <h3>Registrar Novedad de Seguimiento</h3>
+                        <form id="form-seguimiento">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="seg-incapacidad">Incapacidad Médica *</label>
+                                    <select id="seg-incapacidad" required>
+                                        <option value="">Seleccione una incapacidad...</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="seg-estado">Nuevo Estado *</label>
+                                    <select id="seg-estado" required>
+                                        <option value="registrada">Registrada</option>
+                                        <option value="en_revision">En Revisión</option>
+                                        <option value="aprobada">Aprobada</option>
+                                        <option value="rechazada">Rechazada</option>
+                                        <option value="finalizada">Finalizada</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="seg-fecha">Fecha de Seguimiento *</label>
+                                    <input type="date" id="seg-fecha" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="seg-responsable">Usuario Responsable *</label>
+                                    <input type="text" id="seg-responsable" required readonly>
+                                </div>
+                                <div class="form-group" style="grid-column: 1 / -1;">
+                                    <label for="seg-comentario">Comentario / Observación de Trazabilidad *</label>
+                                    <textarea id="seg-comentario" rows="2" required placeholder="Describa la revisión médica, aprobación o novedad..."></textarea>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" id="btn-guardar-seguimiento" class="btn btn-primario">Guardar Seguimiento</button>
+                                <button type="button" id="btn-cancelar-seguimiento" class="btn btn-secondary">Cancelar</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="toolbar">
+                        <div class="search-input-wrapper">
+                            <svg class="search-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                            <input type="text" id="filtro-buscar-seguimiento" placeholder="Buscar por comentario o responsable...">
+                        </div>
+                        <select id="filtro-incapacidad-seguimiento">
+                            <option value="">Todas las incapacidades</option>
+                        </select>
+                        <select id="filtro-estado-seguimiento">
+                            <option value="">Todos los estados</option>
+                            <option value="registrada">Registrada</option>
+                            <option value="en_revision">En Revisión</option>
+                            <option value="aprobada">Aprobada</option>
+                            <option value="rechazada">Rechazada</option>
+                            <option value="finalizada">Finalizada</option>
+                        </select>
+                        <button type="button" id="btn-filtrar-seguimientos" class="btn btn-primario">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+                            </svg>
+                            <span>Filtrar</span>
+                        </button>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Incapacidad / Empleado</th>
+                                    <th>Fecha</th>
+                                    <th>Estado Registrado</th>
+                                    <th>Comentario</th>
+                                    <th>Responsable</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-seguimientos-body">
+                                <tr>
+                                    <td colspan="6" class="table-empty-state">Cargando historial de seguimiento...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
         </div>
-
-        <nav class="navbar-menu">
-            <button type="button" class="nav-btn activo" data-modulo="empleados">Empleados</button>
-            <button type="button" class="nav-btn" data-modulo="incapacidades">Incapacidades</button>
-            <button type="button" class="nav-btn" data-modulo="seguimiento">Seguimiento</button>
-        </nav>
-
-        <div class="navbar-usuario">
-            <span id="nombre-usuario-activo">Cargando usuario...</span>
-            <button type="button" id="btn-logout" class="btn btn-peligro btn-sm">Cerrar sesión</button>
-        </div>
-    </header>
-
-    <main class="contenedor-principal">
-        <div id="alerta-global" class="alerta oculto"></div>
-
-        <!-- MÓDULO 1: EMPLEADOS -->
-        <section id="modulo-empleados" class="modulo-vista">
-            <div class="modulo-cabecera">
-                <h3>Gestión de Empleados</h3>
-                <button type="button" class="btn btn-primario" id="btn-nuevo-empleado">+ Nuevo Empleado</button>
-            </div>
-
-            <!-- Formulario para Crear / Editar Empleado -->
-            <div id="contenedor-form-empleado" class="form-card oculto">
-                <h3 id="titulo-form-empleado">Registrar Nuevo Empleado</h3>
-                <form id="form-empleado">
-                    <input type="hidden" id="emp-id">
-                    <div class="form-grid">
-                        <div class="form-group">
-                            <label for="emp-nombres">Nombres *</label>
-                            <input type="text" id="emp-nombres" required placeholder="Ej: Carlos Alberto">
-                        </div>
-                        <div class="form-group">
-                            <label for="emp-apellidos">Apellidos *</label>
-                            <input type="text" id="emp-apellidos" required placeholder="Ej: Ramirez Gomez">
-                        </div>
-                        <div class="form-group">
-                            <label for="emp-documento">Número de Documento *</label>
-                            <input type="text" id="emp-documento" required placeholder="Ej: 1000123456">
-                        </div>
-                        <div class="form-group">
-                            <label for="emp-correo">Correo Electrónico *</label>
-                            <input type="email" id="emp-correo" required placeholder="empleado@empresa.com">
-                        </div>
-                        <div class="form-group">
-                            <label for="emp-telefono">Teléfono *</label>
-                            <input type="text" id="emp-telefono" required placeholder="Ej: 3001234567">
-                        </div>
-                        <div class="form-group">
-                            <label for="emp-cargo">Cargo *</label>
-                            <input type="text" id="emp-cargo" required placeholder="Ej: Analista">
-                        </div>
-                        <div class="form-group">
-                            <label for="emp-area">Área *</label>
-                            <input type="text" id="emp-area" required placeholder="Ej: Tecnología">
-                        </div>
-                        <div class="form-group">
-                            <label for="emp-fecha-ingreso">Fecha de Ingreso *</label>
-                            <input type="date" id="emp-fecha-ingreso" required>
-                        </div>
-                    </div>
-                    <div class="form-actions">
-                        <button type="submit" id="btn-guardar-empleado" class="btn btn-primario">Guardar Empleado</button>
-                        <button type="button" id="btn-cancelar-empleado" class="btn-secondary">Cancelar</button>
-                    </div>
-                </form>
-            </div>
-
-            <!-- Barra de búsqueda y filtros -->
-            <div class="toolbar">
-                <input type="text" id="filtro-buscar-empleado" placeholder="Buscar por nombre, documento, correo, cargo o área...">
-                <select id="filtro-estado-empleado">
-                    <option value="">Todos los estados</option>
-                    <option value="activo">Activos</option>
-                    <option value="inactivo">Inactivos</option>
-                </select>
-                <button type="button" id="btn-buscar-empleados" class="btn btn-primario">Filtrar</button>
-            </div>
-
-            <!-- Tabla de Empleados -->
-            <div class="table-container">
-                <table class="data-table">
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Documento</th>
-                            <th>Nombre Completo</th>
-                            <th>Correo</th>
-                            <th>Teléfono</th>
-                            <th>Cargo / Área</th>
-                            <th>Ingreso</th>
-                            <th>Estado</th>
-                            <th>Acciones</th>
-                        </tr>
-                    </thead>
-                    <tbody id="tabla-empleados-body">
-                        <tr>
-                            <td colspan="9" style="text-align:center;">Cargando empleados...</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
-
-        <!-- MÓDULO 2: INCAPACIDADES -->
-        <section id="modulo-incapacidades" class="modulo-vista oculto">
-            <div class="modulo-cabecera">
-                <h3>Gestión de Incapacidades Médicas</h3>
-                <button type="button" class="btn btn-primario" id="btn-nueva-incapacidad">+ Registrar Incapacidad</button>
-            </div>
-
-            <!-- Formulario para Registrar / Editar Incapacidad -->
-            <div id="contenedor-form-incapacidad" class="form-card oculto">
-                <h3 id="titulo-form-incapacidad">Registrar Nueva Incapacidad</h3>
-                <form id="form-incapacidad">
-                    <input type="hidden" id="inc-id">
-                    <div class="form-grid">
-                        <div class="form-group">
-                            <label for="inc-empleado">Empleado *</label>
-                            <select id="inc-empleado" required>
-                                <option value="">Seleccione un empleado...</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="inc-tipo">Tipo de Incapacidad *</label>
-                            <select id="inc-tipo" required>
-                                <option value="enfermedad_general">Enfermedad General</option>
-                                <option value="accidente_laboral">Accidente Laboral</option>
-                                <option value="licencia_medica">Licencia Médica</option>
-                                <option value="incapacidad_temporal">Incapacidad Temporal</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="inc-fecha-inicio">Fecha Inicio *</label>
-                            <input type="date" id="inc-fecha-inicio" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="inc-fecha-fin">Fecha Fin *</label>
-                            <input type="date" id="inc-fecha-fin" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="inc-entidad">Entidad Médica (EPS / ARL) *</label>
-                            <input type="text" id="inc-entidad" required placeholder="Ej: EPS Sura / Clínica Central">
-                        </div>
-                        <div class="form-group">
-                            <label for="inc-diagnostico">Diagnóstico General *</label>
-                            <input type="text" id="inc-diagnostico" required placeholder="Ej: Infección respiratoria">
-                        </div>
-                        <div class="form-group" style="grid-column: 1 / -1;">
-                            <label for="inc-observaciones">Observaciones</label>
-                            <textarea id="inc-observaciones" rows="2" placeholder="Detalles médicos o recomendaciones adicionales..."></textarea>
-                        </div>
-                    </div>
-                    <div class="form-actions">
-                        <button type="submit" id="btn-guardar-incapacidad" class="btn btn-primario">Guardar Incapacidad</button>
-                        <button type="button" id="btn-cancelar-incapacidad" class="btn-secondary">Cancelar</button>
-                    </div>
-                </form>
-            </div>
-
-            <!-- Barra de búsqueda y filtros -->
-            <div class="toolbar">
-                <input type="text" id="filtro-buscar-incapacidad" placeholder="Buscar por diagnóstico, entidad médica u observaciones...">
-                <select id="filtro-empleado-incapacidad">
-                    <option value="">Todos los empleados</option>
-                </select>
-                <select id="filtro-tipo-incapacidad">
-                    <option value="">Todos los tipos</option>
-                    <option value="enfermedad_general">Enfermedad General</option>
-                    <option value="accidente_laboral">Accidente Laboral</option>
-                    <option value="licencia_medica">Licencia Médica</option>
-                    <option value="incapacidad_temporal">Incapacidad Temporal</option>
-                </select>
-                <select id="filtro-estado-incapacidad">
-                    <option value="">Todos los estados</option>
-                    <option value="registrada">Registrada</option>
-                    <option value="en_revision">En Revisión</option>
-                    <option value="aprobada">Aprobada</option>
-                    <option value="rechazada">Rechazada</option>
-                    <option value="finalizada">Finalizada</option>
-                </select>
-                <button type="button" id="btn-filtrar-incapacidades" class="btn btn-primario">Filtrar</button>
-            </div>
-
-            <!-- Tabla de Incapacidades -->
-            <div class="table-container">
-                <table class="data-table">
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Empleado</th>
-                            <th>Tipo</th>
-                            <th>Fechas</th>
-                            <th>Días</th>
-                            <th>Diagnóstico / Entidad</th>
-                            <th>Estado</th>
-                            <th>Acciones</th>
-                        </tr>
-                    </thead>
-                    <tbody id="tabla-incapacidades-body">
-                        <tr>
-                            <td colspan="8" style="text-align:center;">Cargando incapacidades...</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
-
-<!-- MÓDULO 3: SEGUIMIENTO -->
-        <section id="modulo-seguimiento" class="modulo-vista oculto">
-            <div class="modulo-cabecera">
-                <h3>Seguimiento y Trazabilidad</h3>
-                <button type="button" class="btn btn-primario" id="btn-nuevo-seguimiento">+ Registrar Seguimiento</button>
-            </div>
-
-            <!-- Formulario para Registrar Seguimiento -->
-            <div id="contenedor-form-seguimiento" class="form-card oculto">
-                <h3>Registrar Novedad de Seguimiento</h3>
-                <form id="form-seguimiento">
-                    <div class="form-grid">
-                        <div class="form-group">
-                            <label for="seg-incapacidad">Incapacidad Médica *</label>
-                            <select id="seg-incapacidad" required>
-                                <option value="">Seleccione una incapacidad...</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="seg-estado">Nuevo Estado *</label>
-                            <select id="seg-estado" required>
-                                <option value="registrada">Registrada</option>
-                                <option value="en_revision">En Revisión</option>
-                                <option value="aprobada">Aprobada</option>
-                                <option value="rechazada">Rechazada</option>
-                                <option value="finalizada">Finalizada</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="seg-fecha">Fecha de Seguimiento *</label>
-                            <input type="date" id="seg-fecha" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="seg-responsable">Usuario Responsable *</label>
-                            <input type="text" id="seg-responsable" required readonly>
-                        </div>
-                        <div class="form-group" style="grid-column: 1 / -1;">
-                            <label for="seg-comentario">Comentario / Observación de Trazabilidad *</label>
-                            <textarea id="seg-comentario" rows="2" required placeholder="Describa la revisión médica, aprobación o novedad..."></textarea>
-                        </div>
-                    </div>
-                    <div class="form-actions">
-                        <button type="submit" id="btn-guardar-seguimiento" class="btn btn-primario">Guardar Seguimiento</button>
-                        <button type="button" id="btn-cancelar-seguimiento" class="btn-secondary">Cancelar</button>
-                    </div>
-                </form>
-            </div>
-
-            <!-- Barra de búsqueda y filtros -->
-            <div class="toolbar">
-                <input type="text" id="filtro-buscar-seguimiento" placeholder="Buscar por comentario o responsable...">
-                <select id="filtro-incapacidad-seguimiento">
-                    <option value="">Todas las incapacidades</option>
-                </select>
-                <select id="filtro-estado-seguimiento">
-                    <option value="">Todos los estados</option>
-                    <option value="registrada">Registrada</option>
-                    <option value="en_revision">En Revisión</option>
-                    <option value="aprobada">Aprobada</option>
-                    <option value="rechazada">Rechazada</option>
-                    <option value="finalizada">Finalizada</option>
-                </select>
-                <button type="button" id="btn-filtrar-seguimientos" class="btn btn-primario">Filtrar</button>
-            </div>
-
-            <!-- Tabla de Historial de Seguimientos -->
-            <div class="table-container">
-                <table class="data-table">
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Incapacidad / Empleado</th>
-                            <th>Fecha</th>
-                            <th>Estado Registrado</th>
-                            <th>Comentario</th>
-                            <th>Responsable</th>
-                        </tr>
-                    </thead>
-                    <tbody id="tabla-seguimientos-body">
-                        <tr>
-                            <td colspan="6" style="text-align:center;">Cargando historial de seguimiento...</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
-    </main>
+    </div>
 
     <script src="../js/config.js"></script>
     <script src="../js/ui.js"></script>
@@ -315,5 +436,29 @@
     <script src="../js/empleados.js"></script>
     <script src="../js/incapacidades.js"></script>
     <script src="../js/seguimiento.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const breadcrumbEl = document.getElementById('breadcrumb-modulo-actual');
+            const tituloEl = document.getElementById('titulo-modulo-actual');
+            const descEl = document.getElementById('descripcion-modulo-actual');
+
+            const btnNuevoEmpleado = document.getElementById('btn-nuevo-empleado');
+            const btnNuevaIncapacidad = document.getElementById('btn-nueva-incapacidad');
+            const btnNuevoSeguimiento = document.getElementById('btn-nuevo-seguimiento');
+
+            document.querySelectorAll('.nav-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const modulo = btn.dataset.modulo;
+                    if (breadcrumbEl && btn.dataset.breadcrumb) breadcrumbEl.textContent = btn.dataset.breadcrumb;
+                    if (tituloEl && btn.dataset.titulo) tituloEl.textContent = btn.dataset.titulo;
+                    if (descEl && btn.dataset.descripcion) descEl.textContent = btn.dataset.descripcion;
+
+                    if (btnNuevoEmpleado) btnNuevoEmpleado.classList.toggle('oculto', modulo !== 'empleados');
+                    if (btnNuevaIncapacidad) btnNuevaIncapacidad.classList.toggle('oculto', modulo !== 'incapacidades');
+                    if (btnNuevoSeguimiento) btnNuevoSeguimiento.classList.toggle('oculto', modulo !== 'seguimiento');
+                });
+            });
+        });
+    </script>
 </body>
 </html>

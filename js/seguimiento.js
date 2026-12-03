@@ -54,7 +54,11 @@ document.addEventListener('DOMContentLoaded', () => {
             incapacidades.forEach(inc => {
                 const nombreEmp = mapaEmp[inc.empleado_id] || `Empleado #${inc.empleado_id}`;
                 const etiqueta = `#${inc.id} - ${nombreEmp} (${inc.fecha_inicio} al ${inc.fecha_fin})`;
-                mapaIncapacidades[inc.id] = etiqueta;
+                
+                mapaIncapacidades[inc.id] = {
+                    nombre: nombreEmp,
+                    fechas: `${inc.fecha_inicio} al ${inc.fecha_fin}`
+                };
 
                 opcionesForm.push(`<option value="${inc.id}">${etiqueta}</option>`);
                 opcionesFiltro.push(`<option value="${inc.id}">${etiqueta}</option>`);
@@ -100,24 +104,30 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function renderizarTabla(seguimientos) {
         if (!seguimientos.length) {
-            tablaBody.innerHTML = '<tr><td colspan="6" style="text-align:center;">No hay registros de seguimiento.</td></tr>';
+            tablaBody.innerHTML = '<tr><td colspan="6" class="table-empty-state">No hay registros de seguimiento.</td></tr>';
             return;
         }
 
         tablaBody.innerHTML = seguimientos.map(seg => {
-            const descIncapacidad = mapaIncapacidades[seg.incapacidad_id] || `Incapacidad #${seg.incapacidad_id}`;
-            const badgeClase = (seg.estado === 'aprobada' || seg.estado === 'finalizada')
-                ? 'badge-activo'
-                : (seg.estado === 'rechazada' ? 'badge-inactivo' : '');
+            const infoIncapacidad = mapaIncapacidades[seg.incapacidad_id] || {
+                nombre: 'Empleado no disponible',
+                fechas: ''
+            };
+            const badgeClase = `badge-${seg.estado}`;
 
             return `
                 <tr>
-                    <td>${seg.id}</td>
-                    <td><strong>${descIncapacidad}</strong></td>
+                    <td class="col-id">${seg.id}</td>
+                    <td>
+                        <div class="cell-cargo-area">
+                            <span class="cell-empleado-nombre">${infoIncapacidad.nombre}</span>
+                            ${infoIncapacidad.fechas ? `<span class="cell-area">${infoIncapacidad.fechas}</span>` : ''}
+                        </div>
+                    </td>
                     <td>${seg.fecha}</td>
                     <td><span class="badge ${badgeClase}">${seg.estado.replace('_', ' ')}</span></td>
                     <td>${seg.comentario}</td>
-                    <td><strong>${seg.usuario_responsable}</strong></td>
+                    <td>${seg.usuario_responsable}</td>
                 </tr>
             `;
         }).join('');

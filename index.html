@@ -7,68 +7,162 @@
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body class="login-page">
-    <main class="login-split-wrapper">
-        <div class="login-split-card">
-            <!-- PANEL IZQUIERDO: Imagen o Diseño de la Empresa -->
-            <section class="login-brand-panel">
-                <img src="img/Corporate-Solution.jpg" alt="Corporate Solutions" class="login-brand-img" onerror="this.style.display='none'">
-                <div class="login-brand-overlay">
-                    <span class="brand-badge">Portal Corporativo</span>
-                    <h1>Corporate Solutions</h1>
-                    <p>Sistema Integral de Gestión y Trazabilidad de Incapacidades Médicas.</p>
-                </div>
-            </section>
+    <!-- Ondas curvas decorativas de fondo -->
+<body class="login-page">
+    <!-- Ondas curvas decorativas en esquinas opuestas -->
+    <div class="login-bg-waves" aria-hidden="true">
+        <!-- Esquina superior izquierda -->
+        <svg class="wave-top-left" viewBox="0 0 500 500" preserveAspectRatio="none">
+            <path fill="#9679E8" fill-opacity="0.45" d="M0,0 L420,0 C360,110 270,130 185,220 C115,295 85,375 0,430 Z"></path>
+            <path fill="#4935A8" fill-opacity="0.85" d="M0,0 L330,0 C285,85 205,105 135,175 C75,235 55,305 0,345 Z"></path>
+            <path fill="#142B59" d="M0,0 L240,0 C205,65 145,80 95,130 C50,175 38,225 0,255 Z"></path>
+        </svg>
 
-            <!-- PANEL DERECHO: Formulario de Autenticación -->
-            <section class="login-form-panel">
-                <div class="login-form-box">
-                    <div class="login-header">
-                        <h2>Iniciar sesión</h2>
-                        <p>Ingresa tus credenciales institucionales para continuar</p>
+        <!-- Esquina inferior derecha -->
+        <svg class="wave-bottom-right" viewBox="0 0 500 500" preserveAspectRatio="none">
+            <path fill="#9679E8" fill-opacity="0.45" d="M500,500 L80,500 C140,390 230,370 315,280 C385,205 415,125 500,70 Z"></path>
+            <path fill="#4935A8" fill-opacity="0.85" d="M500,500 L170,500 C215,415 295,395 365,325 C425,265 445,195 500,155 Z"></path>
+            <path fill="#142B59" d="M500,500 L260,500 C295,435 355,420 405,370 C450,325 462,275 500,245 Z"></path>
+        </svg>
+    </div>
+
+    <main class="login-container">
+        <!-- COLUMNA IZQUIERDA: Marca, Mensaje y Pilares -->
+        <section class="login-info-side">
+            <!-- Logo Corporate Solutions -->
+            <div class="cs-brand-header">
+                <img src="img/Logo_CS.png" alt="Corporate Solutions - Gestión inteligente de incapacidades" class="cs-logo-img-full">
+            </div>
+
+            <!-- Título Principal -->
+            <div class="cs-hero-copy">
+                <h1>
+                    Control, seguimiento y<br>
+                    <span>gestión eficiente de<br>incapacidades médicas</span>
+                </h1>
+                <div class="cs-accent-bar"></div>
+            </div>
+
+            <!-- 4 Pilares con Iconos -->
+            <div class="cs-features-grid">
+                <div class="cs-feature-item">
+                    <div class="cs-feature-icon">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                            <path d="M9 16l2 2 4-4"></path>
+                        </svg>
+                    </div>
+                    <span>Seguimiento<br>al estado</span>
+                </div>
+
+                <div class="cs-feature-item">
+                    <div class="cs-feature-icon">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            <polyline points="9 12 11 14 15 10"></polyline>
+                        </svg>
+                    </div>
+                    <span>Control<br>de tiempos</span>
+                </div>
+
+                <div class="cs-feature-item">
+                    <div class="cs-feature-icon">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                        </svg>
+                    </div>
+                    <span>Historial<br>administrativo</span>
+                </div>
+
+                <div class="cs-feature-item">
+                    <div class="cs-feature-icon">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="9 12 11 14 15 10"></polyline>
+                        </svg>
+                    </div>
+                    <span>Validaciones<br>operativas</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- COLUMNA DERECHA: Tarjeta Blanca de Inicio de Sesión -->
+        <section class="login-card-side">
+            <div class="login-card-box">
+                <div class="login-card-top-line"></div>
+                <div class="login-card-header">
+                    <h2>Iniciar sesión</h2>
+                    <p>Ingresa tus credenciales institucionales<br>para continuar</p>
+                </div>
+
+                <div id="alerta-global" class="alerta oculto"></div>
+
+                <form id="form-login" class="cs-login-form">
+                    <div class="cs-form-group">
+                        <label for="identificador">
+                            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            <span>Usuario o correo electrónico</span>
+                        </label>
+                        <div class="cs-input-box">
+                            <svg class="cs-input-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            <input type="text" id="identificador" name="identificador" required placeholder="Ej: admin o admin@empresa.com" autocomplete="username">
+                        </div>
                     </div>
 
-                    <div id="alerta-global" class="alerta oculto"></div>
-
-                    <form id="form-login" class="login-form">
-                        <div class="input-group">
-                            <label for="identificador">Usuario o correo electrónico</label>
-                            <div class="input-icon-wrapper">
-                                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                                    <circle cx="12" cy="7" r="4"></circle>
+                    <div class="cs-form-group">
+                        <label for="contrasena">
+                            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                            </svg>
+                            <span>Contraseña</span>
+                        </label>
+                        <div class="cs-input-box">
+                            <svg class="cs-input-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                            </svg>
+                            <input type="password" id="contrasena" name="contrasena" required placeholder="••••••••" autocomplete="current-password">
+                            <button type="button" id="toggle-password" class="cs-btn-eye" aria-label="Mostrar u ocultar contraseña">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
                                 </svg>
-                                <input type="text" id="identificador" name="identificador" required placeholder="Ej: admin o admin@empresa.com" autocomplete="username">
-                            </div>
+                            </button>
                         </div>
-
-                        <div class="input-group">
-                            <label for="contrasena">Contraseña</label>
-                            <div class="input-icon-wrapper">
-                                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                                </svg>
-                                <input type="password" id="contrasena" name="contrasena" required placeholder="••••••••" autocomplete="current-password">
-                                <button type="button" id="toggle-password" class="btn-eye" aria-label="Mostrar u ocultar contraseña">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                                        <circle cx="12" cy="12" r="3"></circle>
-                                    </svg>
-                                </button>
-                            </div>
-                        </div>
-
-                        <button type="submit" id="btn-login" class="btn-login-submit">
-                            Iniciar Sesión
-                        </button>
-                    </form>
-
-                    <div class="login-footer-note">
-                        <span>Acceso exclusivo para personal autorizado de Gestión Humana y Administración.</span>
                     </div>
+
+                    <button type="submit" id="btn-login" class="cs-btn-submit">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                            <polyline points="10 17 15 12 10 7"></polyline>
+                            <line x1="15" y1="12" x2="3" y2="12"></line>
+                        </svg>
+                        <span>Iniciar sesión</span>
+                    </button>
+                </form>
+
+                <div class="login-card-footer">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        <polyline points="9 12 11 14 15 10"></polyline>
+                    </svg>
+                    <span>Acceso exclusivo para personal autorizado de Gestión Humana y Administración.</span>
                 </div>
-            </section>
-        </div>
+            </div>
+        </section>
     </main>
 
     <script src="js/config.js"></script>
