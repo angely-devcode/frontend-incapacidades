@@ -1,3 +1,25 @@
+function cerrarSesionYRedirigir() {
+    localStorage.removeItem('auth_token');
+    localStorage.removeItem('auth_user');
+
+    const rutaLogin = window.location.pathname.includes('/pages/')
+        ? '../index.html'
+        : 'index.html';
+
+    window.location.replace(rutaLogin);
+}
+
+// Bloquea el botón "Atrás" (<) del navegador tras cerrar sesión
+window.addEventListener('pageshow', (event) => {
+    const enDashboard = document.getElementById('nombre-usuario-activo');
+    if (enDashboard) {
+        const token = localStorage.getItem('auth_token');
+        if (event.persisted || !token) {
+            cerrarSesionYRedirigir();
+        }
+    }
+});
+
 document.addEventListener('DOMContentLoaded', async () => {
     const formLogin = document.getElementById('form-login');
     const btnLogout = document.getElementById('btn-logout');
@@ -8,7 +30,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         const token = localStorage.getItem('auth_token');
 
         if (!token) {
-            redirigirALogin();
+            cerrarSesionYRedirigir();
             return;
         }
 
@@ -22,8 +44,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 nombreUsuarioActivo.textContent = `${respuesta.usuario.nombre} (${respuesta.usuario.rol})`;
             }
         } catch (error) {
-            // Si el backend no responde o el token es inválido, redirigir al login
-            redirigirALogin();
+            cerrarSesionYRedirigir();
             return;
         }
     }
@@ -41,7 +62,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             } catch (error) {
                 console.warn('Aviso al cerrar sesión en servidor:', error.message);
             } finally {
-                redirigirALogin();
+                cerrarSesionYRedirigir();
             }
         });
     }
@@ -73,14 +94,14 @@ document.addEventListener('DOMContentLoaded', async () => {
                 localStorage.setItem('auth_token', respuesta.token);
                 localStorage.setItem('auth_user', JSON.stringify(respuesta.usuario));
 
-                mostrarAlerta('Bienvenido. Redirigiendo al panel...', 'exito');
+                btnLogin.textContent = 'Redirigiendo...';
+                mostrarAlerta('Credenciales verificadas. Redirigiendo al panel...', 'exito');
 
                 setTimeout(() => {
-                    window.location.href = 'pages/dashboard.html';
-                }, 600);
+                    window.location.replace('pages/dashboard.html');
+                }, 1300);
             } catch (error) {
                 mostrarAlerta(error.message, 'error');
-            } finally {
                 btnLogin.disabled = false;
                 btnLogin.textContent = 'Iniciar Sesión';
             }

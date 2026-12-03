@@ -40,41 +40,65 @@ body {
 }
 
 /* =========================================================
-   NOTIFICACIONES FLOTANTES (TOASTS) ESTILO SAAS
+   NOTIFICACIONES FLOTANTES (INFERIOR IZQUIERDA) Y MODAL LOGIN
    ========================================================= */
-@keyframes toastEntrada {
+@keyframes entrarToastAbajo {
     from {
         opacity: 0;
-        transform: translateX(32px) scale(0.96);
+        transform: translateY(20px) scale(0.96);
     }
     to {
         opacity: 1;
-        transform: translateX(0) scale(1);
+        transform: translateY(0) scale(1);
     }
 }
 
+@keyframes modalLoginEntrada {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -46%) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+@keyframes girarSpinner {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Notificación estándar en Dashboard (y errores en Login) -> Inferior Izquierda */
 .alerta {
     position: fixed;
-    top: 1.5rem;
-    right: 1.5rem;
-    width: calc(100% - 3rem);
-    max-width: 400px;
-    padding: 0.95rem 1.1rem;
-    background-color: var(--cs-white);
-    border-radius: 14px;
-    border: 1px solid #e4e1f5;
-    border-left: 5px solid var(--cs-violet);
-    box-shadow: 0 18px 40px rgba(25, 45, 90, 0.16);
+    top: auto;
+    right: 24px;
+    bottom: 24px;
+    left: auto;
+    z-index: 9999;
     display: flex;
     align-items: flex-start;
-    gap: 0.85rem;
-    z-index: 2000;
-    animation: toastEntrada 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    gap: 12px;
+    min-width: 300px;
+    max-width: 400px;
+    padding: 15px 18px;
+    background: var(--cs-white);
+    border-radius: 14px;
+    box-shadow: 0 14px 32px rgba(25, 45, 90, 0.16), 0 4px 10px rgba(25, 45, 90, 0.08);
+    border: 1px solid var(--color-borde);
+    border-left: 5px solid var(--cs-violet);
+    animation: entrarToastAbajo 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.alerta.oculto {
+    display: none !important;
 }
 
 .toast-icono {
-    width: 34px;
-    height: 34px;
+    width: 36px;
+    height: 36px;
     border-radius: 10px;
     display: flex;
     align-items: center;
@@ -86,13 +110,13 @@ body {
 .toast-contenido {
     display: flex;
     flex-direction: column;
-    gap: 0.2rem;
+    gap: 3px;
     flex: 1;
 }
 
 .toast-titulo {
-    font-size: 0.86rem;
-    font-weight: 800;
+    font-size: 0.92rem;
+    font-weight: 700;
     color: var(--cs-navy);
     line-height: 1.2;
 }
@@ -122,22 +146,100 @@ body {
 
 /* Variante Éxito */
 .alerta-exito {
-    border-left-color: #16a34a;
+    border-left-color: #10b981;
 }
 
 .alerta-exito .toast-icono {
-    background-color: #dcfce7;
-    color: #15803d;
+    background-color: #ecfdf5;
+    color: #10b981;
 }
 
 /* Variante Error */
 .alerta-error {
-    border-left-color: #dc2626;
+    border-left-color: #ef4444;
 }
 
 .alerta-error .toast-icono {
-    background-color: #fee2e2;
-    color: #b91c1c;
+    background-color: #fef2f2;
+    color: #ef4444;
+}
+
+/* =========================================================
+   PANTALLA BLUR + MODAL CENTRADO AL INICIAR SESIÓN CON ÉXITO
+   ========================================================= */
+body.login-page .alerta.alerta-exito {
+    top: 50%;
+    left: 50%;
+    bottom: auto;
+    right: auto;
+    transform: translate(-50%, -50%);
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    min-width: 330px;
+    max-width: 420px;
+    padding: 2.2rem 2rem 2rem 2rem;
+    border-radius: 22px;
+    border: 1px solid #e4e1f5;
+    border-left: 1px solid #e4e1f5;
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: 0 28px 65px rgba(25, 45, 90, 0.28),
+                0 0 0 100vmax rgba(25, 45, 90, 0.48);
+    animation: modalLoginEntrada 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Difumina todo el fondo del Login cuando aparece el modal de éxito */
+body.login-page:has(.alerta.alerta-exito:not(.oculto)) .login-container,
+body.login-page:has(.alerta.alerta-exito:not(.oculto)) .login-bg-waves {
+    filter: blur(7px);
+    transform: scale(0.99);
+    transition: filter 0.25s ease, transform 0.25s ease;
+    pointer-events: none;
+}
+
+body.login-page .alerta.alerta-exito .toast-icono {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(25, 45, 90, 0.08), rgba(96, 70, 199, 0.16));
+    color: var(--cs-violet);
+    margin-bottom: 0.65rem;
+    box-shadow: 0 0 0 8px rgba(96, 70, 199, 0.07);
+}
+
+body.login-page .alerta.alerta-exito .toast-icono svg {
+    width: 30px;
+    height: 30px;
+}
+
+body.login-page .alerta.alerta-exito .toast-titulo {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--cs-navy);
+    margin-bottom: 0.2rem;
+}
+
+body.login-page .alerta.alerta-exito .toast-mensaje {
+    font-size: 0.92rem;
+    color: #5b6782;
+}
+
+/* Indicador giratorio "Redirigiendo..." automático debajo del mensaje */
+body.login-page .alerta.alerta-exito .toast-contenido::after {
+    content: '';
+    display: block;
+    width: 22px;
+    height: 22px;
+    margin: 1.1rem auto 0 auto;
+    border: 2.5px solid rgba(96, 70, 199, 0.2);
+    border-top-color: var(--cs-violet);
+    border-radius: 50%;
+    animation: girarSpinner 0.75s linear infinite;
+}
+
+/* Ocultar la X de cerrar en la pantalla de redirección del Login */
+body.login-page .alerta.alerta-exito .toast-cerrar {
+    display: none;
 }
 
 /* =========================================================
