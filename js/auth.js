@@ -71,16 +71,26 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // --- LÓGICA EN LOGIN ---
     if (formLogin) {
+
+        const loginErrorMsg = document.getElementById('login-error-msg');
+
         formLogin.addEventListener('submit', async (e) => {
             e.preventDefault();
             ocultarAlerta();
+
+            if (loginErrorMsg) {
+                loginErrorMsg.classList.add('oculto');
+            }
 
             const identificador = document.getElementById('identificador').value.trim();
             const contrasena = document.getElementById('contrasena').value;
             const btnLogin = document.getElementById('btn-login');
 
             if (!identificador || !contrasena) {
-                mostrarAlerta('Por favor completa ambos campos para iniciar sesión.', 'error');
+                if(loginErrorMsg){
+                    loginErrorMsg.textContent = 'Por favor completa ambos campos para iniciar sesión.';
+                    loginErrorMsg.classList.remove('oculto');
+                }
                 return;
             }
 
@@ -103,7 +113,10 @@ document.addEventListener('DOMContentLoaded', async () => {
                     window.location.replace('pages/dashboard.html');
                 }, 1300);
             } catch (error) {
-                mostrarAlerta(error.message, 'error');
+                if (loginErrorMsg) {
+                    loginErrorMsg.textContent = error.message;
+                    loginErrorMsg.classList.remove('oculto');                    
+                }
                 btnLogin.disabled = false;
                 btnLogin.textContent = 'Iniciar Sesión';
             }
