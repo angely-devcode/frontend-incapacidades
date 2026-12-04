@@ -1,3 +1,5 @@
+//Manejo de alertas flotantes y cambio de vistas en el panel
+
 let temporizadorAlerta = null;
 
 function formatearTextoAlerta(texto) {
@@ -18,6 +20,7 @@ function formatearTextoAlerta(texto) {
     });
 }
 
+//Mostrar notificaciones flotantes de éxito o error
 function mostrarAlerta(mensaje, tipo = 'error') {
     const contenedor = document.getElementById('alerta-global');
     if (!contenedor) return;

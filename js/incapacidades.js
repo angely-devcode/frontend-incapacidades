@@ -1,3 +1,5 @@
+// Lógica CRUD, filtros y renderizado de tabla para incapacidades
+
 document.addEventListener('DOMContentLoaded', () => {
     const tablaBody = document.getElementById('tabla-incapacidades-body');
     if (!tablaBody) return;
@@ -22,6 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const filtroEmpleado = document.getElementById('filtro-empleado-incapacidad');
     const filtroTipo = document.getElementById('filtro-tipo-incapacidad');
     const filtroEstado = document.getElementById('filtro-estado-incapacidad');
+    const filtroFecha  = document.getElementById('filtro-fecha-incapacidad');
     const btnFiltrar = document.getElementById('btn-filtrar-incapacidades');
 
     let mapaEmpleados = {};
@@ -42,6 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
         { valor: 'finalizada', texto: 'Finalizada' }
     ];
 
+    //Cargar empleados activos para los selectores
     async function cargarCatalogoEmpleados() {
         try {
             const resp = await apiFetch(API_URLS.EMPLEADOS, '/empleados', { method: 'GET' });
@@ -103,6 +107,7 @@ document.addEventListener('DOMContentLoaded', () => {
         contenedorForm.classList.add('oculto');
     }
 
+    //Consultar y filtrar incapacidades
     async function cargarIncapacidades() {
         try {
             const params = new URLSearchParams();
@@ -110,6 +115,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (filtroEmpleado.value !== '') params.append('empleado_id', filtroEmpleado.value);
             if (filtroTipo.value !== '') params.append('tipo', filtroTipo.value);
             if (filtroEstado.value !== '') params.append('estado', filtroEstado.value);
+            if (filtroFecha.value !== '')  params.append('fecha', filtroFecha.value);
 
             const query = params.toString() ? `?${params.toString()}` : '';
             const respuesta = await apiFetch(API_URLS.INCAPACIDADES, `/incapacidades${query}`, {
@@ -186,6 +192,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     btnCancelar.addEventListener('click', cerrarFormulario);
 
+    //Guardar o actualizar incapacidad
     formIncapacidad.addEventListener('submit', async (e) => {
         e.preventDefault();
         ocultarAlerta();
@@ -264,6 +271,7 @@ document.addEventListener('DOMContentLoaded', () => {
     filtroEmpleado.addEventListener('change', cargarIncapacidades);
     filtroTipo.addEventListener('change', cargarIncapacidades);
     filtroEstado.addEventListener('change', cargarIncapacidades);
+    filtroFecha.addEventListener('change', cargarIncapacidades);
     filtroBuscar.addEventListener('keyup', (e) => {
         if (e.key === 'Enter') cargarIncapacidades();
     });

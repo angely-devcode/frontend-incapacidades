@@ -1,3 +1,5 @@
+//Control de inicio, validación y cierre de sesión localStorage
+
 function cerrarSesionYRedirigir() {
     localStorage.removeItem('auth_token');
     localStorage.removeItem('auth_user');

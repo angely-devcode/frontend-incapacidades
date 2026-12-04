@@ -1,3 +1,5 @@
+// Lógica CRUD, filtros y renderizado de tabla para empleados
+
 document.addEventListener('DOMContentLoaded', () => {
     const tablaBody = document.getElementById('tabla-empleados-body');
     if (!tablaBody) return;

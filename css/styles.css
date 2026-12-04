@@ -40,7 +40,7 @@ body {
 }
 
 /* =========================================================
-   NOTIFICACIONES FLOTANTES (INFERIOR IZQUIERDA) Y MODAL LOGIN
+   NOTIFICACIONES FLOTANTES Y MODAL LOGIN
    ========================================================= */
 @keyframes entrarToastAbajo {
     from {
@@ -70,7 +70,7 @@ body {
     }
 }
 
-/* Notificación estándar en Dashboard (y errores en Login) -> Inferior Izquierda */
+/* Notificación estándar en Dashboard (y errores en Login) */
 .alerta {
     position: fixed;
     top: auto;
@@ -557,7 +557,7 @@ body.login-page {
     color: var(--cs-violet);
 }
 /* =========================================================
-   4. DASHBOARD CON SIDEBAR CORPORATIVO IZQUIERDO (ESTILO SAAS)
+   4. DASHBOARD CON SIDEBAR CORPORATIVO IZQUIERDO
    ========================================================= */
 body.dashboard-body {
     background-color: var(--cs-bg);
@@ -852,7 +852,7 @@ body.dashboard-body {
 }
 
 /* =========================================================
-   5. MÓDULOS CRUD: BUSCADOR, FORMULARIOS, TABLA Y BOTONES SAAS
+   5. MÓDULOS CRUD: BUSCADOR, FORMULARIOS, TABLA Y BOTONES
    ========================================================= */
 .modulo-cabecera {
     display: flex;
@@ -947,7 +947,8 @@ body.dashboard-body {
     transition: border-color 0.16s ease, box-shadow 0.16s ease;
 }
 
-.toolbar select {
+.toolbar select,
+.toolbar input[type="date"] {
     height: 42px;
     padding: 0 2.2rem 0 0.9rem;
     border: 1px solid #dcd8f0;
@@ -973,7 +974,7 @@ body.dashboard-body {
 }
 
 /* =========================================================
-   VENTANA MODAL CENTRADA ESTILO SAAS PARA FORMULARIOS
+   VENTANA MODAL CENTRADA PARA FORMULARIOS
    ========================================================= */
 @keyframes modalEntrada {
     from {
@@ -1161,7 +1162,7 @@ body.dashboard-body {
     margin-top: 1.25rem;
 }
 
-/* Tabla Empresarial SaaS */
+/* Tabla Empresarial*/
 .table-container {
     background-color: var(--cs-white);
     border-radius: 12px;

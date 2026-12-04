@@ -1,3 +1,5 @@
+// Lógica CRUD, filtros y renderizado de tabla para seguimiento
+
 document.addEventListener('DOMContentLoaded', () => {
     const tablaBody = document.getElementById('tabla-seguimientos-body');
     if (!tablaBody) return;
@@ -28,10 +30,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 const user = JSON.parse(raw);
                 return user.usuario || user.nombre || 'admin';
             }
-        } catch (e) {}
+        } catch (e) { }
         return 'admin';
     }
 
+    //Cargar empleados e incapacidades para cruzar nombres en la tabla
     async function cargarCatalogos() {
         try {
             const [respEmp, respInc] = await Promise.all([
@@ -54,7 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
             incapacidades.forEach(inc => {
                 const nombreEmp = mapaEmp[inc.empleado_id] || `Empleado #${inc.empleado_id}`;
                 const etiqueta = `#${inc.id} - ${nombreEmp} (${inc.fecha_inicio} al ${inc.fecha_fin})`;
-                
+
                 mapaIncapacidades[inc.id] = {
                     nombre: nombreEmp,
                     fechas: `${inc.fecha_inicio} al ${inc.fecha_fin}`
@@ -84,6 +87,7 @@ document.addEventListener('DOMContentLoaded', () => {
         contenedorForm.classList.add('oculto');
     }
 
+    //Consultar historial de seguimientos
     async function cargarSeguimientos() {
         try {
             const params = new URLSearchParams();
@@ -159,13 +163,13 @@ document.addEventListener('DOMContentLoaded', () => {
             btnGuardar.disabled = true;
             btnGuardar.textContent = 'Guardando...';
 
-            // 1. Guardar trazabilidad en ms-seguimiento (8004)
+            // Guardar trazabilidad en ms-seguimiento (8004)
             const respuesta = await apiFetch(API_URLS.SEGUIMIENTO, '/seguimientos', {
                 method: 'POST',
                 body: JSON.stringify(payload)
             });
 
-            // 2. Sincronizar estado de la incapacidad en ms-incapacidades (8003)
+            // Sincronizar estado de la incapacidad en ms-incapacidades (8003)
             await apiFetch(API_URLS.INCAPACIDADES, `/incapacidades/${incapacidadId}/estado`, {
                 method: 'PATCH',
                 body: JSON.stringify({ estado: nuevoEstado })
